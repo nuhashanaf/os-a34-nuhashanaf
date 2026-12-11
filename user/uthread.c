@@ -120,8 +120,11 @@ thread_join(int tid)
      tid == current || threads[tid].state == FREE)
     return -1;
 
-  while(threads[tid].state != EXITED)
+  while(threads[tid].state != EXITED){
+    if(threads[tid].state == FREE)
+      return -1;
     thread_yield();
+  }
 
   threads[tid].state = FREE;
   return 0;
